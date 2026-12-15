@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details - Homeverse</title>
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="header-bottom">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="./assets/images/logo.png" alt="Homeverse logo">
+        </a>
+        <nav class="navbar">
+          <ul class="navbar-list">
+            <li><a href="index.html#home" class="navbar-link">Home</a></li>
+            <li><a href="index.html#property" class="navbar-link">Properties</a></li>
+            <li><a href="faq.html" class="navbar-link">FAQ</a></li>
+            <li><a href="agent.html" class="navbar-link">Agents</a></li>
+            <li><a href="index.html#contact" class="navbar-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-bottom-actions">
+          <button class="cmd-palette-btn" type="button" data-cmd-trigger aria-label="Quick Command Palette (Ctrl+K)">
+            <ion-icon name="flash-outline"></ion-icon>
+            <span class="cmd-text">Jump</span>
+            <kbd class="cmd-shortcut">Ctrl K</kbd>
+          </button>
+          <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+            <ion-icon name="moon-outline"></ion-icon>
+            <span>Theme</span>
+          </button>
+          <a href="index.html" class="btn">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: 130px; padding-bottom: 80px;">
+    <div class="container" id="propertyDetailsContainer">
+      <p class="section-subtitle">Property Overview</p>
+      <div id="propDetailContent" style="margin-top: 25px;">
+        <div class="property-card-skeleton" style="padding: 24px; border-radius: 8px;">
+          <div class="skeleton-box" style="width: 120px; height: 26px; margin-bottom: 12px;"></div>
+          <div class="skeleton-box" style="width: 65%; height: 36px; margin-bottom: 25px;"></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 25px;">
+            <div class="skeleton-box" style="height: 380px;"></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="skeleton-box" style="height: 185px;"></div>
+              <div class="skeleton-box" style="height: 185px;"></div>
+              <div class="skeleton-box" style="height: 185px;"></div>
+              <div class="skeleton-box" style="height: 185px;"></div>
+            </div>
+          </div>
+          <div class="skeleton-box" style="width: 100%; height: 80px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">&copy; 2022 Homeverse. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    const theme = localStorage.getItem('homeverse_theme') || 'light';
+    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+    const params = new URLSearchParams(window.location.search);
+    const propId = params.get('id') || 'prop-1';
+
+    async function loadDetail() {
+      const el = document.getElementById('propDetailContent');
+      try {
+        const res = await fetch('./assets/data/properties.json');
+        const list = await res.json();
+        const custom = JSON.parse(localStorage.getItem('homeverse_custom_listings') || '[]');
+        const prop = [...custom, ...list].find(p => p.id === propId) || list[0];
+
+        function formatPrice(val) {
+          const num = Number(val);
+          if (isNaN(num)) return `₹${val}`;
+          if (num >= 10000000) {
+            const cr = (num / 10000000).toFixed(2).replace(/\.00$/, "");
+            return `₹${cr} Cr`;
+          }
+          if (num >= 100000) {
+            const lakh = (num / 100000).toFixed(2).replace(/\.00$/, "");
+            return `₹${lakh} Lakh`;
+          }
+          return `₹${num.toLocaleString("en-IN")}`;
+        }
+
+        const bedDisplay = prop.bedrooms > 0 ? `${prop.bedrooms} BHK` : (prop.type || 'Commercial / Land');
+        const bathDisplay = prop.bathrooms > 0 ? `${prop.bathrooms} Bathrooms` : 'RERA Approved';
+        const formattedSqft = Number(prop.sqft).toLocaleString('en-IN');
+
+        el.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 25px;">
+            <div>
+              <span class="card-badge ${prop.status === 'For Rent' ? 'green' : 'orange'}" style="position: static; display: inline-block; margin-bottom: 8px;">${prop.status}</span>
+              <h1 class="h1" style="font-size: 2.2rem;">${prop.title}</h1>
+              <p style="color: var(--cadet); margin-top: 6px;"><ion-icon name="location-outline" style="display:inline; vertical-align:middle;"></ion-icon> ${prop.location}</p>
+            </div>
+            <div class="card-price" style="font-size: 1.8rem; margin: 0;">
+              <strong>${formatPrice(prop.price)}</strong>${prop.priceUnit || ''}
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 35px;">
+            <img src="${prop.photos[0]}" alt="${prop.title}" style="width: 100%; height: 380px; object-fit: cover; border-radius: 8px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              ${prop.photos.slice(1, 5).map(img => `<img src="${img}" alt="Preview" style="width: 100%; height: 185px; object-fit: cover; border-radius: 6px;">`).join('')}
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+            <div>
+              <h2 class="h2" style="font-size: 1.5rem; margin-bottom: 15px;">Property Description</h2>
+              <p style="color: var(--cadet); line-height: 1.8; margin-bottom: 25px;">${prop.description}</p>
+
+              <h3 class="h3" style="margin-bottom: 15px;">Quick Specifications</h3>
+              <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 30px;">
+                <li style="background: var(--cultured-2); padding: 12px; border-radius: 6px;"><strong>${bedDisplay}</strong> Config</li>
+                <li style="background: var(--cultured-2); padding: 12px; border-radius: 6px;"><strong>${bathDisplay}</strong> Verification</li>
+                <li style="background: var(--cultured-2); padding: 12px; border-radius: 6px;"><strong>${formattedSqft}</strong> Sq Ft</li>
+                <li style="background: var(--cultured-2); padding: 12px; border-radius: 6px;"><strong>${prop.type}</strong> Category</li>
+              </ul>
+
+              <h3 class="h3" style="margin-bottom: 15px;">Features & Amenities</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 35px;">
+                ${prop.amenities.map(a => `<span class="hv-tag" style="font-size: 0.85rem; padding: 6px 14px;">${a}</span>`).join('')}
+              </div>
+
+              <h3 class="h3" style="margin-bottom: 15px;">Map Location</h3>
+              <div id="detailMap" style="height: 320px; border-radius: 8px; border: 1px solid var(--cultured-1);"></div>
+            </div>
+
+            <aside style="background: var(--cultured-2); padding: 25px; border-radius: 8px; height: fit-content;">
+              <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                <img src="${prop.agent.avatar}" alt="${prop.agent.name}" style="width: 60px; height: 60px; border-radius: 50%;">
+                <div>
+                  <h4 style="font-weight: 700; color: var(--dark-jungle-green);">${prop.agent.name}</h4>
+                  <p style="font-size: 0.85rem; color: var(--cadet);">${prop.agent.title}</p>
+                </div>
+              </div>
+              <p style="font-size: 0.9rem; margin-bottom: 8px;"><ion-icon name="call-outline" style="display:inline; vertical-align:middle;"></ion-icon> ${prop.agent.phone || '+91 98450 12345'}</p>
+              <p style="font-size: 0.9rem; margin-bottom: 20px;"><ion-icon name="mail-outline" style="display:inline; vertical-align:middle;"></ion-icon> ${prop.agent.email || 'contact@homeverse.in'}</p>
+              <a href="index.html#property" class="btn" style="width: 100%; text-align: center;">Inquire About Property</a>
+            </aside>
+          </div>
+        `;
+
+        if (window.L && document.getElementById('detailMap')) {
+          const lat = prop.lat || 12.9716;
+          const lng = prop.lng || 77.5946;
+          const map = L.map('detailMap').setView([lat, lng], 14);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+          }).addTo(map);
+          L.marker([lat, lng]).addTo(map).bindPopup(`<strong>${prop.title}</strong><br>${prop.location}`).openPopup();
+        }
+      } catch (err) {
+        el.innerHTML = '<p>Error loading property data.</p>';
+      }
+    }
+    loadDetail();
+  </script>
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>

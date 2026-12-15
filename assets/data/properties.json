@@ -1,0 +1,325 @@
+[
+  {
+    "id": "prop-1",
+    "title": "3 BHK Luxury Sky-Condo with Lake View",
+    "status": "For Sale",
+    "type": "Apartment",
+    "price": 18500000,
+    "priceUnit": "",
+    "location": "Whitefield, Bengaluru",
+    "lat": 12.9698,
+    "lng": 77.7499,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "sqft": 2150,
+    "yearBuilt": 2023,
+    "description": "Premium 3 BHK Vaastu-compliant high-rise residence in a 40-acre gated luxury township near ITPL. Features panoramic lake views, Italian marble flooring, high-speed elevators, and imported modular kitchen.",
+    "agent": {
+      "name": "Priya Nair",
+      "title": "Senior Luxury Consultant",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 98450 12345",
+      "email": "priya.nair@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/property-1.jpg",
+      "./assets/images/about-banner-1.png",
+      "./assets/images/about-banner-2.jpg",
+      "./assets/images/property-2.jpg"
+    ],
+    "tourStops": [
+      { "label": "Living Foyer", "caption": "Living Foyer — Italian marble flooring with private lakefront balcony", "image": "./assets/images/property-1.jpg" },
+      { "label": "Master Suite", "caption": "Master Suite — Laminated wooden floors and walk-in dressing space", "image": "./assets/images/about-banner-1.png" },
+      { "label": "Balcony Deck", "caption": "Balcony Deck — Unobstructed green skyline over Whitefield", "image": "./assets/images/about-banner-2.jpg" }
+    ],
+    "floorPlanSummary": "Spacious 3 BHK layout with formal living & dining hall, 3 en-suite bedrooms, modular kitchen with utility balcony, and expansive viewing deck (2,150 sq.ft. SBA).",
+    "rooms": [
+      { "name": "Drawing & Dining", "size": "26' x 16'" },
+      { "name": "Master Bedroom", "size": "16' x 14'" },
+      { "name": "Bedrooms 2 & 3", "size": "14' x 12'" },
+      { "name": "Modular Kitchen & Utility", "size": "12' x 10'" }
+    ],
+    "amenities": ["100% Vaastu", "Clubhouse", "Swimming Pool", "24/7 Power Backup", "Covered Car Parking", "Smart Homes"]
+  },
+  {
+    "id": "prop-2",
+    "title": "2 BHK Sea-Breeze Designer Flat",
+    "status": "For Rent",
+    "type": "Apartment",
+    "price": 85000,
+    "priceUnit": "/Month",
+    "location": "Bandra West, Mumbai",
+    "lat": 19.0596,
+    "lng": 72.8295,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "sqft": 1280,
+    "yearBuilt": 2022,
+    "description": "Chic fully-furnished 2 BHK sea-view apartment steps away from Carter Road & Bandstand promenade. Fitted with smart climate automation, German kitchen appliances, and 2 designated puzzle parking slots.",
+    "agent": {
+      "name": "Rajesh Sharma",
+      "title": "Principal Property Advisor",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 98201 98765",
+      "email": "rajesh.sharma@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/property-2.jpg",
+      "./assets/images/property-1.jpg",
+      "./assets/images/about-banner-2.jpg"
+    ],
+    "tourStops": [
+      { "label": "Arabian Sea View", "caption": "Arabian Sea View — Panoramic coastal breeze from living room", "image": "./assets/images/property-2.jpg" },
+      { "label": "Designer Lounge", "caption": "Designer Lounge — Custom teakwood millwork and ambient lighting", "image": "./assets/images/property-1.jpg" }
+    ],
+    "floorPlanSummary": "Optimized split two-bedroom layout, open European kitchen with island counter, 2 designer baths, and dedicated work-from-home alcove (1,280 sq.ft.).",
+    "rooms": [
+      { "name": "Main Lounge", "size": "22' x 14'" },
+      { "name": "Master Suite", "size": "14' x 12'" },
+      { "name": "Guest Bedroom", "size": "12' x 11'" },
+      { "name": "Gourmet Kitchen", "size": "10' x 8'" }
+    ],
+    "amenities": ["Sea View", "Covered Car Parking", "Gymnasium", "24/7 Security", "Smart Homes", "Piped Gas"]
+  },
+  {
+    "id": "prop-3",
+    "title": "4 BHK Grand Royal Triplex Villa",
+    "status": "For Sale",
+    "type": "Villa",
+    "price": 47500000,
+    "priceUnit": "",
+    "location": "Golf Course Extension, Gurugram",
+    "lat": 28.4112,
+    "lng": 77.0689,
+    "bedrooms": 4,
+    "bathrooms": 5,
+    "sqft": 4600,
+    "yearBuilt": 2024,
+    "description": "Palatial 4 BHK triplex independent villa with private infinity plunge pool, personal elevator, double-height living foyer, landscaped rooftop terrace garden, and private 3-car basement parking.",
+    "agent": {
+      "name": "Ananya Sen",
+      "title": "Prime Residential Specialist",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 98110 54321",
+      "email": "ananya.sen@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/property-3.jpg",
+      "./assets/images/about-banner-1.png",
+      "./assets/images/property-4.png"
+    ],
+    "tourStops": [
+      { "label": "Double-Height Foyer", "caption": "Grand Double-Height Foyer — Chandelier atrium and floating staircase", "image": "./assets/images/property-3.jpg" },
+      { "label": "Rooftop Garden", "caption": "Rooftop Garden — Landscaped terrace with private plunge pool", "image": "./assets/images/about-banner-1.png" }
+    ],
+    "floorPlanSummary": "Triplex estate layout with basement home theatre & recreation lounge, ground floor living & dining hall, 4 lavish bedroom suites with private walk-out balconies (4,600 sq.ft.).",
+    "rooms": [
+      { "name": "Grand Living Hall", "size": "30' x 20'" },
+      { "name": "Master Suite with Deck", "size": "20' x 16'" },
+      { "name": "3 En-suite Bedrooms", "size": "Upper Wing" },
+      { "name": "Home Theatre & Gym", "size": "Basement Level" }
+    ],
+    "amenities": ["Private Swimming Pool", "Private Elevator", "Landscaped Garden", "3 Car Parking", "Clubhouse", "100% Vaastu"]
+  },
+  {
+    "id": "prop-4",
+    "title": "Premium Gated Community Villa Plot",
+    "status": "For Sale",
+    "type": "Plot / Land",
+    "price": 9500000,
+    "priceUnit": "",
+    "location": "Sarjapur Road, Bengaluru",
+    "lat": 12.8625,
+    "lng": 77.7782,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "sqft": 2400,
+    "yearBuilt": 2024,
+    "description": "BMRDA & RERA approved 2,400 sq.ft. (60x40) East-facing residential villa plot within a 100-acre tropical green township. Ready for immediate registration with underground cabling, Kaveri water connection, and wide asphalt tree-lined roads.",
+    "agent": {
+      "name": "Priya Nair",
+      "title": "Senior Luxury Consultant",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 98450 12345",
+      "email": "priya.nair@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/about-banner-2.jpg",
+      "./assets/images/property-1.jpg",
+      "./assets/images/property-4.png"
+    ],
+    "tourStops": [
+      { "label": "Plot Frontage", "caption": "Plot Frontage — 40ft wide avenue with manicured sidewalks and curbs", "image": "./assets/images/about-banner-2.jpg" },
+      { "label": "Clubhouse Campus", "caption": "Clubhouse Campus — 5-acre recreational zone for township residents", "image": "./assets/images/property-1.jpg" }
+    ],
+    "floorPlanSummary": "60 ft x 40 ft rectangular East-facing residential corner plot, 100% Vaastu compliant, ideal for constructing a G+2 luxury independent villa.",
+    "rooms": [
+      { "name": "Plot Dimensions", "size": "60 ft x 40 ft (2,400 sq.ft.)" },
+      { "name": "Facing", "size": "100% East Facing" },
+      { "name": "Approvals", "size": "BMRDA & RERA Approved" },
+      { "name": "Road Width", "size": "40 ft Asphalt Boulevard" }
+    ],
+    "amenities": ["Gated Township", "Underground Electricity", "Kaveri Water", "Clubhouse", "24/7 Security", "Children's Play Area"]
+  },
+  {
+    "id": "prop-5",
+    "title": "3 BHK High-Rise Flat near Financial District",
+    "status": "For Rent",
+    "type": "Apartment",
+    "price": 58000,
+    "priceUnit": "/Month",
+    "location": "Gachibowli, Hyderabad",
+    "lat": 17.4401,
+    "lng": 78.3489,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "sqft": 1950,
+    "yearBuilt": 2023,
+    "description": "East-facing semi-furnished 3 BHK flat on the 24th floor overlooking the financial district skyline. Features expansive sit-out balconies, piped natural gas connection, and access to a 50,000 sq.ft. clubhouse.",
+    "agent": {
+      "name": "Vikramaditya Reddy",
+      "title": "Head of Prime Estates",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 99887 65432",
+      "email": "vikram.reddy@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/property-4.png",
+      "./assets/images/property-2.jpg",
+      "./assets/images/about-banner-1.png"
+    ],
+    "tourStops": [
+      { "label": "Skyline Balcony", "caption": "Skyline Balcony — 24th floor panoramic view of Gachibowli skyline", "image": "./assets/images/property-4.png" },
+      { "label": "Living Hall", "caption": "Living Hall — Vitrified tiles and false ceiling with cove lighting", "image": "./assets/images/property-2.jpg" }
+    ],
+    "floorPlanSummary": "Spacious 3 bedroom apartment with distinct living and dining zones, 3 attached modern bathrooms, large scenic sit-out balcony, and 2 basement car parking slots.",
+    "rooms": [
+      { "name": "Living & Dining", "size": "24' x 15'" },
+      { "name": "Master Bedroom", "size": "15' x 13'" },
+      { "name": "2 Guest Bedrooms", "size": "13' x 11'" },
+      { "name": "Kitchen & Balcony", "size": "12' x 9'" }
+    ],
+    "amenities": ["Clubhouse", "Swimming Pool", "24/7 Power Backup", "Covered Car Parking", "Tennis Court", "Private Security"]
+  },
+  {
+    "id": "prop-6",
+    "title": "5 BHK Signature Mediterranean Beach Villa",
+    "status": "For Sale",
+    "type": "Villa",
+    "price": 82000000,
+    "priceUnit": "",
+    "location": "Candolim, North Goa",
+    "lat": 15.5178,
+    "lng": 73.7634,
+    "bedrooms": 5,
+    "bathrooms": 5,
+    "sqft": 5200,
+    "yearBuilt": 2022,
+    "description": "Exquisite Portuguese-Mediterranean luxury estate walking distance from Candolim beach. Boasts private swimming pool with jacuzzi, landscaped palm courtyards, staff quarters, and high rental yield history.",
+    "agent": {
+      "name": "Rajesh Sharma",
+      "title": "Principal Property Advisor",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 98201 98765",
+      "email": "rajesh.sharma@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/property-1.jpg",
+      "./assets/images/about-banner-2.jpg",
+      "./assets/images/property-3.jpg",
+      "./assets/images/property-4.png"
+    ],
+    "tourStops": [
+      { "label": "Villa Exterior & Pool", "caption": "Villa Exterior & Pool — Sunken deck, loungers, and tropical palm garden", "image": "./assets/images/property-1.jpg" },
+      { "label": "Open-Plan Living", "caption": "Open-Plan Living — Vaulted wooden ceilings with antique brass fittings", "image": "./assets/images/about-banner-2.jpg" }
+    ],
+    "floorPlanSummary": "Sprawling ground + 1 level Portuguese heritage villa featuring 5 ensuite bedrooms, private swimming pool, outdoor dining gazebo, and staff quarters (5,200 sq.ft.).",
+    "rooms": [
+      { "name": "Grand Living Pavilion", "size": "32' x 22'" },
+      { "name": "Private Pool Deck", "size": "36' x 20'" },
+      { "name": "5 Master Suites", "size": "All En-suite" },
+      { "name": "Chef's Kitchen", "size": "16' x 12'" }
+    ],
+    "amenities": ["Swimming Pool", "Beach Access", "Private Garden", "Fully Furnished", "24/7 Security", "Covered Car Parking"]
+  },
+  {
+    "id": "prop-7",
+    "title": "Residential Freehold Land Parcel (1/2 Acre)",
+    "status": "For Sale",
+    "type": "Plot / Land",
+    "price": 26000000,
+    "priceUnit": "",
+    "location": "ECR Coastal Corridor, Chennai",
+    "lat": 12.8256,
+    "lng": 80.2435,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "sqft": 21780,
+    "yearBuilt": 2024,
+    "description": "Clear-title, DTCP-approved half-acre (21,780 sq.ft. / 20 Grounds) scenic beachside land parcel along the prestigious East Coast Road. Ideal for developing a signature resort, beach house, or gated luxury private enclave.",
+    "agent": {
+      "name": "Vikramaditya Reddy",
+      "title": "Head of Prime Estates",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 99887 65432",
+      "email": "vikram.reddy@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/about-banner-1.png",
+      "./assets/images/property-3.jpg",
+      "./assets/images/property-2.jpg"
+    ],
+    "tourStops": [
+      { "label": "Beach Corridor View", "caption": "Beach Corridor View — Direct access road to high-tide shoreline", "image": "./assets/images/about-banner-1.png" },
+      { "label": "Boundary Wall", "caption": "Boundary Wall — Concrete gated compound with security gatehouse", "image": "./assets/images/property-3.jpg" }
+    ],
+    "floorPlanSummary": "20 Grounds (21,780 sq.ft.) level residential land parcel with 120 ft wide blacktop road frontage, 100% legal title clearance and groundwater availability.",
+    "rooms": [
+      { "name": "Total Land Extent", "size": "21,780 Sq. Ft. (20 Grounds)" },
+      { "name": "Zoning", "size": "DTCP Approved Residential / Resort" },
+      { "name": "Title Status", "size": "Freehold & Clear Single Owner" },
+      { "name": "Frontage", "size": "120 ft Wide Coastal Road Frontage" }
+    ],
+    "amenities": ["Beach Access", "DTCP Approved", "Clear Title", "Compound Wall", "Water Connection", "24/7 Security"]
+  },
+  {
+    "id": "prop-8",
+    "title": "Grade-A Furnished IT Corporate Office",
+    "status": "For Rent",
+    "type": "Commercial",
+    "price": 320000,
+    "priceUnit": "/Month",
+    "location": "Koregaon Park, Pune",
+    "lat": 18.5362,
+    "lng": 73.8940,
+    "bedrooms": 0,
+    "bathrooms": 4,
+    "sqft": 3800,
+    "yearBuilt": 2021,
+    "description": "Plug-and-play corporate workspace on high-street Koregaon Park with 65 workstations, 3 executive cabins, conference hall with video conferencing setup, cafeteria, and 6 reserved basement car parks.",
+    "agent": {
+      "name": "Rajesh Sharma",
+      "title": "Principal Property Advisor",
+      "avatar": "./assets/images/author.jpg",
+      "phone": "+91 98201 98765",
+      "email": "rajesh.sharma@homeverse.in"
+    },
+    "photos": [
+      "./assets/images/property-2.jpg",
+      "./assets/images/about-banner-1.png",
+      "./assets/images/property-1.jpg"
+    ],
+    "tourStops": [
+      { "label": "Workstation Floor", "caption": "Workstation Floor — Ergonomic chairs, acoustic ceiling, and CAT6 cabling", "image": "./assets/images/property-2.jpg" },
+      { "label": "Boardroom Suite", "caption": "Boardroom Suite — 16-seater smart TV conference room", "image": "./assets/images/about-banner-1.png" }
+    ],
+    "floorPlanSummary": "Warm shell to plug-and-play commercial layout featuring reception foyer, 65 workstations, 3 director cabins, conference room, server room, and cafeteria.",
+    "rooms": [
+      { "name": "Open Floor Workstations", "size": "65 Seats" },
+      { "name": "Executive Cabins", "size": "3 Private Rooms" },
+      { "name": "Boardroom", "size": "16-Seater Setup" },
+      { "name": "Cafeteria & Pantry", "size": "25-Capacity" }
+    ],
+    "amenities": ["100% Power Backup", "High-Speed Elevators", "Central AC", "Covered Car Parking", "Fire Safety", "24/7 Access"]
+  }
+]

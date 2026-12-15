@@ -1,0 +1,35 @@
+[
+  {
+    "id": "blog-1",
+    "title": "Top Emerging Real Estate Investment Corridors in Bengaluru & Hyderabad",
+    "category": "Market Trends",
+    "author": "Priya Nair",
+    "date": "2024-03-15",
+    "dateFormatted": "Mar 15, 2024",
+    "image": "./assets/images/blog-1.png",
+    "summary": "Strategic connectivity, metro expansions, and IT corridors are creating high-yield micro-markets along North Bengaluru and Financial District Hyderabad.",
+    "content": "<p>India's leading tech hubs are witnessing unprecedented infrastructure-led expansion. The development of Bengaluru's peripheral ring road, airport metro line, and Hyderabad's Regional Ring Road have unlocked prime land parcels for gated villa communities and high-rise condominiums.</p><p>Investors are prioritizing RERA-approved township projects offering self-contained social infrastructure, 100% power backup, and sustainable water management systems.</p>"
+  },
+  {
+    "id": "blog-2",
+    "title": "RERA Verification Guide: Essential Checklist for Indian Home & Plot Buyers",
+    "category": "Legal & Advisory",
+    "author": "Rajesh Sharma",
+    "date": "2024-03-10",
+    "dateFormatted": "Mar 10, 2024",
+    "image": "./assets/images/blog-2.jpg",
+    "summary": "Navigating title deed verification, Encumbrance Certificates (EC), Khata certificates, and RERA compliance before closing your property purchase.",
+    "content": "<p>Purchasing freehold land parcels and apartments in India demands strict legal scrutiny. The Real Estate (Regulation and Development) Act ensures project transparency and timely delivery for registered developments.</p><p>Key steps include verifying the RERA registration number on the state portal, confirming an unencumbered 30-year title history, checking municipal building sanctions, and ensuring clear A-Khata or Patta zoning status.</p>"
+  },
+  {
+    "id": "blog-3",
+    "title": "Modern Vaastu Shastra & Biophilic Architecture in Luxury Indian Homes",
+    "category": "Architecture",
+    "author": "Priya Nair",
+    "date": "2024-02-28",
+    "dateFormatted": "Feb 28, 2024",
+    "image": "./assets/images/blog-3.jpg",
+    "summary": "How contemporary architects are seamlessly integrating cardinal orientation, cross-ventilation, and Vaastu harmony with modern minimalist design.",
+    "content": "<p>Modern luxury homebuyers in India increasingly seek residences that balance contemporary aesthetics with traditional Vaastu Shastra principles. Key spatial planning aligns master suites with the Southwest, kitchens with the Agni (Southeast) quadrant, and living areas with East or North facing balconies for optimal morning daylight.</p><p>Coupled with biophilic indoor courtyards and native landscaping, these homes achieve optimal natural cross-ventilation and positive thermal comfort year-round.</p>"
+  }
+]

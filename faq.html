@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions - Homeverse</title>
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="header-bottom">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="./assets/images/logo.png" alt="Homeverse logo">
+        </a>
+        <nav class="navbar">
+          <ul class="navbar-list">
+            <li><a href="index.html#home" class="navbar-link">Home</a></li>
+            <li><a href="index.html#property" class="navbar-link">Properties</a></li>
+            <li><a href="agent.html" class="navbar-link">Agents</a></li>
+            <li><a href="index.html#contact" class="navbar-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-bottom-actions">
+          <button class="cmd-palette-btn" type="button" data-cmd-trigger aria-label="Quick Command Palette (Ctrl+K)">
+            <ion-icon name="flash-outline"></ion-icon>
+            <span class="cmd-text">Jump</span>
+            <kbd class="cmd-shortcut">Ctrl K</kbd>
+          </button>
+          <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+            <ion-icon name="moon-outline"></ion-icon>
+            <span>Theme</span>
+          </button>
+          <a href="index.html" class="btn">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: 130px; padding-bottom: 80px;">
+    <div class="container" style="max-width: 860px;">
+      <p class="section-subtitle">Help Center</p>
+      <h1 class="h1" style="font-size: 2.2rem; text-align: center; margin-bottom: 35px;">Frequently Asked Questions</h1>
+
+      <div style="display: grid; gap: 15px;">
+        <details style="background: var(--cultured-2); padding: 18px 22px; border-radius: 6px; cursor: pointer;" open>
+          <summary style="font-weight: 700; color: var(--dark-jungle-green); font-size: 1.1rem;">How does Homeverse verify property listings?</summary>
+          <p style="color: var(--cadet); margin-top: 10px; line-height: 1.7;">
+            Every listing passes through our comprehensive RERA legal verification, 30-year title deed search, physical property inspection, and valuation before going live.
+          </p>
+        </details>
+
+        <details style="background: var(--cultured-2); padding: 18px 22px; border-radius: 6px; cursor: pointer;">
+          <summary style="font-weight: 700; color: var(--dark-jungle-green); font-size: 1.1rem;">Can I schedule virtual and in-person tours?</summary>
+          <p style="color: var(--cadet); margin-top: 10px; line-height: 1.7;">
+            Yes! Click on any property’s Quick View or open its details page to browse the 360° interactive walkthrough stops or message the assigned agent directly to book an in-person viewing.
+          </p>
+        </details>
+
+        <details style="background: var(--cultured-2); padding: 18px 22px; border-radius: 6px; cursor: pointer;">
+          <summary style="font-weight: 700; color: var(--dark-jungle-green); font-size: 1.1rem;">How does the home loan EMI &amp; affordability calculator work?</summary>
+          <p style="color: var(--cadet); margin-top: 10px; line-height: 1.7;">
+            Our built-in Home Loan EMI calculator on the homepage uses standard compound amortization formulas taking your down payment, loan tenure in years, and annual interest rate into consideration to give accurate monthly EMI estimates in Indian Rupees (₹).
+          </p>
+        </details>
+
+        <details style="background: var(--cultured-2); padding: 18px 22px; border-radius: 6px; cursor: pointer;">
+          <summary style="font-weight: 700; color: var(--dark-jungle-green); font-size: 1.1rem;">Are there fees for buyers and tenants to explore listings?</summary>
+          <p style="color: var(--cadet); margin-top: 10px; line-height: 1.7;">
+            Exploring listings, comparing properties, and contacting agents through Homeverse is 100% free for all buyers and renters.
+          </p>
+        </details>
+      </div>
+
+      <div style="text-align: center; margin-top: 40px;">
+        <p style="color: var(--cadet); margin-bottom: 15px;">Still have questions? Our customer care specialists are available 24/7.</p>
+        <a href="index.html#contact" class="btn" style="margin-inline: auto;">Contact Our Support Team</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">&copy; 2022 Homeverse. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    const theme = localStorage.getItem('homeverse_theme') || 'light';
+    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>

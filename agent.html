@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Profile - Homeverse</title>
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header class="header" data-header>
+    <div class="header-bottom">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="./assets/images/logo.png" alt="Homeverse logo">
+        </a>
+        <nav class="navbar">
+          <ul class="navbar-list">
+            <li><a href="index.html#home" class="navbar-link">Home</a></li>
+            <li><a href="index.html#property" class="navbar-link">Properties</a></li>
+            <li><a href="faq.html" class="navbar-link">FAQ</a></li>
+            <li><a href="index.html#contact" class="navbar-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-bottom-actions">
+          <button class="cmd-palette-btn" type="button" data-cmd-trigger aria-label="Quick Command Palette (Ctrl+K)">
+            <ion-icon name="flash-outline"></ion-icon>
+            <span class="cmd-text">Jump</span>
+            <kbd class="cmd-shortcut">Ctrl K</kbd>
+          </button>
+          <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+            <ion-icon name="moon-outline"></ion-icon>
+            <span>Theme</span>
+          </button>
+          <a href="index.html" class="btn">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: 130px; padding-bottom: 80px;">
+    <div class="container" style="max-width: 960px;">
+      <div
+        style="background: var(--cultured-2); padding: 35px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-bottom: 40px;">
+        <img src="./assets/images/author.jpg" alt="Priya Nair"
+          style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--orange-soda);">
+        <div>
+          <p class="section-subtitle" style="margin-inline: 0; margin-bottom: 8px;">Featured Real Estate Expert</p>
+          <h1 class="h1" style="font-size: 2rem; margin-bottom: 6px;">Priya Nair</h1>
+          <p style="color: var(--cadet); margin-bottom: 12px;">Senior Luxury Property Consultant &bull; 14+ Years
+            Experience</p>
+          <p style="color: var(--cadet); max-width: 54ch; line-height: 1.7; margin-bottom: 16px;">
+            Specializing in RERA-approved luxury sky-condos, gated community villas, premium residential plots, and
+            high-yield commercial IT spaces across Bengaluru, Mumbai, Gurugram, and Goa.
+          </p>
+          <div
+            style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.9rem; color: var(--dark-jungle-green); font-weight: 600;">
+            <span><ion-icon name="call-outline"
+                style="display:inline; vertical-align:middle; color:var(--orange-soda);"></ion-icon> +91 98450
+              12345</span>
+            <span><ion-icon name="mail-outline"
+                style="display:inline; vertical-align:middle; color:var(--orange-soda);"></ion-icon>
+              priya.nair@homeverse.in</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h2" style="font-size: 1.6rem; margin-bottom: 20px;">Agent Portfolio &amp; Accreditations</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;">
+        <div style="padding: 20px; border: 1px solid var(--cultured-1); border-radius: 6px;">
+          <h3 class="h3" style="color: var(--orange-soda); font-size: 1.8rem;">₹450 Cr+</h3>
+          <p style="color: var(--cadet); margin-top: 5px;">Total Properties Transacted</p>
+        </div>
+        <div style="padding: 20px; border: 1px solid var(--cultured-1); border-radius: 6px;">
+          <h3 class="h3" style="color: var(--orange-soda); font-size: 1.8rem;">850+</h3>
+          <p style="color: var(--cadet); margin-top: 5px;">Happy Homeowners &amp; Investors</p>
+        </div>
+        <div style="padding: 20px; border: 1px solid var(--cultured-1); border-radius: 6px;">
+          <h3 class="h3" style="color: var(--orange-soda); font-size: 1.8rem;">99.6%</h3>
+          <p style="color: var(--cadet); margin-top: 5px;">Client Satisfaction Rate</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">&copy; 2022 Homeverse. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    const theme = localStorage.getItem('homeverse_theme') || 'light';
+    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+  <script src="./assets/js/script.js"></script>
+</body>
+
+</html>

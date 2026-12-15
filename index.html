@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homeverse - Find your dream house</title>
+
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+    - leaflet css
+  -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- 
+    - #HEADER
+  -->
+
+  <header class="header" data-header>
+
+    <div class="overlay" data-overlay></div>
+
+    <div class="header-bottom">
+      <div class="container">
+
+        <a href="#" class="logo">
+          <img src="./assets/images/logo.png" alt="Homeverse logo">
+
+        </a>
+
+        <nav class="navbar" data-navbar>
+
+          <div class="navbar-top">
+
+            <a href="#" class="logo">
+              <img src="./assets/images/logo.png" alt="Homeverse logo">
+            </a>
+
+            <button class="nav-close-btn" data-nav-close-btn aria-label="Close Menu">
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+          </div>
+
+          <div class="navbar-bottom">
+            <ul class="navbar-list">
+
+              <li>
+                <a href="#home" class="navbar-link" data-nav-link>Home</a>
+              </li>
+
+              <li>
+                <a href="#about" class="navbar-link" data-nav-link>About</a>
+              </li>
+
+              <li>
+                <a href="#service" class="navbar-link" data-nav-link>Service</a>
+              </li>
+
+              <li>
+                <a href="#property" class="navbar-link" data-nav-link>Property</a>
+              </li>
+
+              <li>
+                <a href="#blog" class="navbar-link" data-nav-link>Blog</a>
+              </li>
+
+              <li>
+                <a href="#contact" class="navbar-link" data-nav-link>Contact</a>
+              </li>
+
+            </ul>
+
+            <div class="navbar-mobile-cta">
+              <button class="btn btn-full" type="button" data-open-modal="add-listing">
+                <ion-icon name="add-circle-outline"
+                  style="display:inline; vertical-align:middle; font-size:1.2rem; margin-right: 6px;"></ion-icon>
+                <span>Add Listing</span>
+              </button>
+            </div>
+          </div>
+
+        </nav>
+
+        <div class="header-bottom-actions">
+
+          <button class="cmd-palette-btn" type="button" data-cmd-trigger aria-label="Quick Command Palette (Ctrl+K)">
+            <ion-icon name="flash-outline"></ion-icon>
+            <span class="cmd-text">Jump</span>
+            <kbd class="cmd-shortcut">Ctrl K</kbd>
+          </button>
+
+          <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+            <ion-icon name="moon-outline"></ion-icon>
+            <span>Theme</span>
+          </button>
+
+          <button class="header-bottom-actions-btn" type="button" aria-label="Search" data-open-modal="search">
+            <ion-icon name="search-outline"></ion-icon>
+
+            <span>Search</span>
+          </button>
+
+          <button class="header-bottom-actions-btn" type="button" aria-label="Profile" data-open-modal="profile">
+            <ion-icon name="person-outline"></ion-icon>
+
+            <span>Profile</span>
+          </button>
+
+          <button class="header-bottom-actions-btn" type="button" aria-label="Saved Properties" data-open-modal="saved">
+            <ion-icon name="heart-outline"></ion-icon>
+            <span class="action-badge" data-saved-count hidden>0</span>
+
+            <span>Saved</span>
+          </button>
+
+          <button class="header-add-btn btn" type="button" data-open-modal="add-listing"
+            aria-label="Add New Property Listing">
+            <ion-icon name="add-circle-outline"></ion-icon>
+            <span>Add Listing</span>
+          </button>
+
+          <button class="header-bottom-actions-btn" type="button" data-nav-open-btn aria-label="Open Menu">
+            <ion-icon name="menu-outline"></ion-icon>
+
+            <span>Menu</span>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+
+
+
+
+  <main>
+    <article>
+
+      <!-- 
+        - #HERO
+      -->
+
+      <section class="hero" id="home">
+        <div class="container">
+
+          <div class="hero-content">
+
+            <p class="hero-subtitle">
+              <ion-icon name="home"></ion-icon>
+
+              <span>Real Estate Agency</span>
+            </p>
+
+            <h1 class="h1 hero-title">Find Your Dream House By Us</h1>
+
+            <p class="hero-text">
+              Discover curated luxury apartments, family homes, and modern villas tailored to your lifestyle and budget.
+            </p>
+
+            <button class="btn" type="button" data-open-modal="enquiry">Make An Enquiry</button>
+
+          </div>
+
+          <div class="hero-360-container" data-hero-360>
+            <div class="hero-360-viewport" id="hero360Viewport" role="region"
+              aria-label="360 Interactive 3D House Viewer">
+              <canvas id="hero360Canvas" class="hero-360-canvas"></canvas>
+
+              <img src="./assets/images/hero-banner.png" alt="Modern house model" class="hero-360-fallback"
+                id="hero360Fallback">
+
+              <div class="hero-360-badge">
+                <ion-icon name="sync-outline" class="hero-360-badge-icon"></ion-icon>
+                <span>360° Interactive View &bull; Drag to Rotate</span>
+              </div>
+
+              <div class="hero-360-hotspots" id="hero360Hotspots"></div>
+
+              <div class="hero-360-hint">
+                <ion-icon name="hand-left-outline"></ion-icon> Click &amp; drag to explore all angles
+              </div>
+
+              <div class="hero-360-controls" role="toolbar" aria-label="3D Viewer Controls">
+                <button type="button" class="hero-360-btn" data-360-action="autorotate" title="Toggle Auto-Rotation"
+                  aria-label="Toggle Auto-Rotation">
+                  <ion-icon name="pause-outline"></ion-icon>
+                  <span class="ctrl-label">Pause</span>
+                </button>
+                <button type="button" class="hero-360-btn" data-360-action="view-mode" title="Toggle Glass / Solid View"
+                  aria-label="Toggle Transparent View">
+                  <ion-icon name="eye-outline"></ion-icon>
+                  <span class="ctrl-label">Glass View</span>
+                </button>
+                <button type="button" class="hero-360-btn" data-360-action="reset" title="Reset Camera View"
+                  aria-label="Reset View">
+                  <ion-icon name="refresh-outline"></ion-icon>
+                  <span class="ctrl-label">Reset</span>
+                </button>
+                <button type="button" class="hero-360-btn" data-360-action="lighting"
+                  title="Toggle Day / Night Lighting" aria-label="Toggle Lighting">
+                  <ion-icon name="sunny-outline"></ion-icon>
+                  <span class="ctrl-label">Day</span>
+                </button>
+                <button type="button" class="hero-360-btn" data-360-action="zoom-in" title="Zoom In"
+                  aria-label="Zoom In">
+                  <ion-icon name="add-outline"></ion-icon>
+                </button>
+                <button type="button" class="hero-360-btn" data-360-action="zoom-out" title="Zoom Out"
+                  aria-label="Zoom Out">
+                  <ion-icon name="remove-outline"></ion-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #ABOUT
+      -->
+
+      <section class="about" id="about">
+        <div class="container">
+
+          <figure class="about-banner">
+            <img src="./assets/images/about-banner-1.png" alt="House interior">
+
+            <img src="./assets/images/about-banner-2.jpg" alt="House interior" class="abs-img">
+          </figure>
+
+          <div class="about-content">
+
+            <p class="section-subtitle">About Us</p>
+
+            <h2 class="h2 section-title">The Leading Real Estate Rental Marketplace.</h2>
+
+            <p class="about-text">
+              Over <strong class="counter" data-counter-target="39000">0</strong>+ certified advisors collaborate across
+              more than <strong class="counter" data-counter-target="70">0</strong>+ countries worldwide, combining deep
+              local market intelligence
+              with specialist advisory, financing, and management solutions.
+            </p>
+
+            <ul class="about-list">
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="home-outline"></ion-icon>
+                </div>
+
+                <p class="about-item-text">Smart Home Design</p>
+              </li>
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="leaf-outline"></ion-icon>
+                </div>
+
+                <p class="about-item-text">Beautiful Scene Around</p>
+              </li>
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="wine-outline"></ion-icon>
+                </div>
+
+                <p class="about-item-text">Exceptional Lifestyle</p>
+              </li>
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                </div>
+
+                <p class="about-item-text">Complete 24/7 Security</p>
+              </li>
+
+            </ul>
+
+            <p class="callout">
+              "Connecting discerning homebuyers and investors with RERA-registered luxury apartments, verified villa
+              plots, and Grade-A workspaces across India's top metropolitan hubs."
+            </p>
+
+            <a href="#service" class="btn">Our Services</a>
+
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #SERVICE
+      -->
+
+      <section class="service" id="service">
+        <div class="container">
+
+          <p class="section-subtitle">Our Services</p>
+
+          <h2 class="h2 section-title">Our Main Focus</h2>
+
+          <ul class="service-list">
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-1.png" alt="Service icon">
+                </div>
+
+                <h3 class="h3 card-title">
+                  <a href="#">Buy a home</a>
+                </h3>
+
+                <p class="card-text">
+                  over 1 million+ homes for sale available on the website, we can match you with a house you will want
+                  to call home.
+                </p>
+
+                <a href="#" class="card-link">
+                  <span>Find A Home</span>
+
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-2.png" alt="Service icon">
+                </div>
+
+                <h3 class="h3 card-title">
+                  <a href="#">Rent a home</a>
+                </h3>
+
+                <p class="card-text">
+                  over 1 million+ homes for sale available on the website, we can match you with a house you will want
+                  to call home.
+                </p>
+
+                <a href="#" class="card-link">
+                  <span>Find A Home</span>
+
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-3.png" alt="Service icon">
+                </div>
+
+                <h3 class="h3 card-title">
+                  <a href="#">Sell a home</a>
+                </h3>
+
+                <p class="card-text">
+                  over 1 million+ homes for sale available on the website, we can match you with a house you will want
+                  to call home.
+                </p>
+
+                <a href="#" class="card-link">
+                  <span>Find A Home</span>
+
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #PROPERTY
+      -->
+
+      <section class="property" id="property">
+        <div class="container">
+
+          <p class="section-subtitle">Properties</p>
+
+          <h2 class="h2 section-title">Featured Listings</h2>
+
+          <!-- Property Filter Tabs & Sorting Toolbar -->
+          <div class="property-filter-toolbar">
+            <div class="property-tabs" role="tablist">
+              <button class="property-tab active" type="button" data-prop-filter="all">All</button>
+              <button class="property-tab" type="button" data-prop-filter="For Sale">For Sale</button>
+              <button class="property-tab" type="button" data-prop-filter="For Rent">For Rent</button>
+              <button class="property-tab" type="button" data-prop-filter="Apartment">Flats / Apartments</button>
+              <button class="property-tab" type="button" data-prop-filter="Villa">Villas</button>
+              <button class="property-tab" type="button" data-prop-filter="Plot">Plots &amp; Lands</button>
+              <button class="property-tab" type="button" data-prop-filter="Commercial">Commercial</button>
+            </div>
+
+            <div class="property-sort-wrap">
+              <label for="propertySortSelect">Sort by:</label>
+              <select id="propertySortSelect" class="property-sort-select" data-prop-sort>
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="sqft-desc">Largest Space (Sq Ft)</option>
+              </select>
+
+              <button class="map-view-toggle-btn" type="button" data-toggle-map aria-label="Toggle interactive map">
+                <ion-icon name="map-outline"></ion-icon>
+                <span>Map View</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Leaflet Map Container -->
+          <div class="property-map-wrapper" data-property-map-wrap hidden>
+            <div id="propertyMap" class="property-map" role="region" aria-label="Interactive Property Map"></div>
+          </div>
+
+          <!-- Carousel Container with Arrows & Dots -->
+          <div class="carousel-container">
+            <button class="carousel-nav prev" type="button" data-carousel-nav="prev" data-carousel-target="property"
+              aria-label="Previous properties">
+              <ion-icon name="chevron-back-outline"></ion-icon>
+            </button>
+
+            <ul class="property-list has-scrollbar" data-property-list>
+              <!-- Rendered dynamically from property data in assets/js/script.js -->
+            </ul>
+
+            <button class="carousel-nav next" type="button" data-carousel-nav="next" data-carousel-target="property"
+              aria-label="Next properties">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </button>
+          </div>
+
+          <div class="carousel-dots" data-carousel-dots="property"></div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #FEATURES
+      -->
+
+      <section class="features">
+        <div class="container">
+
+          <p class="section-subtitle">Our Amenities</p>
+
+          <h2 class="h2 section-title">Building Amenities</h2>
+
+          <ul class="features-list">
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="Parking Space">
+
+                <div class="card-icon">
+                  <ion-icon name="car-sport-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">Parking Space</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="Swimming Pool">
+
+                <div class="card-icon">
+                  <ion-icon name="water-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">Swimming Pool</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="Private Security">
+
+                <div class="card-icon">
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">Private Security</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="Medical Center">
+
+                <div class="card-icon">
+                  <ion-icon name="fitness-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">Medical Center</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="Library Area">
+
+                <div class="card-icon">
+                  <ion-icon name="library-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">Library Area</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="King Size Beds">
+
+                <div class="card-icon">
+                  <ion-icon name="bed-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">King Size Beds</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="Smart Homes">
+
+                <div class="card-icon">
+                  <ion-icon name="home-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">Smart Homes</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+            <li>
+              <button class="features-card" type="button" data-amenity-filter="Kid’s Playland">
+
+                <div class="card-icon">
+                  <ion-icon name="football-outline"></ion-icon>
+                </div>
+
+                <h3 class="card-title">Kid’s Playland</h3>
+
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #CALCULATOR
+      -->
+
+      <section class="calculator-section" id="calculator">
+        <div class="container">
+
+          <p class="section-subtitle">Financial Tools</p>
+
+          <h2 class="h2 section-title">Home Loan &amp; EMI Affordability Calculator</h2>
+
+          <div class="calculator-card">
+            <div class="calculator-inputs">
+              <div class="calculator-field">
+                <div class="calc-label-row">
+                  <label for="calcPrice">Property Value (₹)</label>
+                  <strong id="calcPriceVal">₹1.20 Cr</strong>
+                </div>
+                <input type="range" id="calcPrice" min="2000000" max="60000000" step="500000" value="12000000"
+                  data-calc-input>
+              </div>
+
+              <div class="calculator-field">
+                <div class="calc-label-row">
+                  <label for="calcDownPayment">Down Payment (%)</label>
+                  <strong id="calcDownVal">20% (₹24 Lakh)</strong>
+                </div>
+                <input type="range" id="calcDownPayment" min="10" max="60" step="5" value="20" data-calc-input>
+              </div>
+
+              <div class="calculator-field">
+                <div class="calc-label-row">
+                  <label for="calcInterest">Interest Rate (%)</label>
+                  <strong id="calcInterestVal">8.5% p.a.</strong>
+                </div>
+                <input type="range" id="calcInterest" min="6.5" max="14" step="0.25" value="8.5" data-calc-input>
+              </div>
+
+              <div class="calculator-field">
+                <div class="calc-label-row">
+                  <label for="calcTenure">Loan Tenure (Years)</label>
+                  <strong id="calcTenureVal">20 Years</strong>
+                </div>
+                <select id="calcTenure" class="calc-select" data-calc-input>
+                  <option value="10">10 Years</option>
+                  <option value="15">15 Years</option>
+                  <option value="20" selected>20 Years</option>
+                  <option value="25">25 Years</option>
+                  <option value="30">30 Years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calculator-result">
+              <p class="calc-est-title">Estimated Monthly EMI</p>
+              <div class="calc-monthly-amount" id="calcMonthlyTotal">₹83,326/mo</div>
+              <ul class="calc-breakdown">
+                <li>
+                  <span>Principal &amp; Interest (EMI)</span>
+                  <strong id="calcPrincipalInterest">₹83,326</strong>
+                </li>
+                <li>
+                  <span>Est. Maintenance &amp; Tax</span>
+                  <strong id="calcPropertyTax">₹5,000</strong>
+                </li>
+                <li>
+                  <span>Home Insurance</span>
+                  <strong id="calcInsurance">₹1,500</strong>
+                </li>
+              </ul>
+              <a href="#property" class="btn" style="width: 100%; text-align: center; margin-top: 20px;">Explore
+                Matching Properties</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #BLOG
+      -->
+
+      <section class="blog" id="blog">
+        <div class="container">
+
+          <p class="section-subtitle">News &amp; Blogs</p>
+
+          <h2 class="h2 section-title">Latest News Feeds</h2>
+
+          <div class="carousel-container">
+            <button class="carousel-nav prev" type="button" data-carousel-nav="prev" data-carousel-target="blog"
+              aria-label="Previous blog articles">
+              <ion-icon name="chevron-back-outline"></ion-icon>
+            </button>
+
+            <ul class="blog-list has-scrollbar" data-blog-list>
+              <!-- Rendered dynamically from assets/data/blogs.json -->
+            </ul>
+
+            <button class="carousel-nav next" type="button" data-carousel-nav="next" data-carousel-target="blog"
+              aria-label="Next blog articles">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </button>
+          </div>
+
+          <div class="carousel-dots" data-carousel-dots="blog"></div>
+
+        </div>
+      </section>
+
+
+
+
+
+      <!-- 
+        - #CTA
+      -->
+
+      <section class="cta">
+        <div class="container">
+
+          <div class="cta-card">
+            <div class="card-content">
+              <h2 class="h2 card-title">Looking for a dream home?</h2>
+
+              <p class="card-text">We can help you realize your dream of a new home</p>
+            </div>
+
+            <a href="#property" class="btn cta-btn">
+              <span>Explore Properties</span>
+
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+
+
+
+  <!-- 
+    - #FOOTER
+  -->
+
+  <footer class="footer" id="contact">
+
+    <div class="footer-top">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="#" class="logo">
+            <img src="./assets/images/logo-light.png" alt="Homeverse logo">
+          </a>
+
+          <p class="section-text">
+            Homeverse is India's premier digital real estate platform, offering verified listings, RERA compliance, 360°
+            virtual property tours, and transparent advisory.
+          </p>
+
+          <ul class="contact-list">
+
+            <li>
+              <a href="#" class="contact-link">
+                <ion-icon name="location-outline"></ion-icon>
+
+                <address>Level 14, One Horizon Center, Golf Course Road, Gurugram, India</address>
+              </a>
+            </li>
+
+            <li>
+              <a href="tel:+919845012345" class="contact-link">
+                <ion-icon name="call-outline"></ion-icon>
+
+                <span>+91 98450 12345</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="mailto:contact@homeverse.in" class="contact-link">
+                <ion-icon name="mail-outline"></ion-icon>
+
+                <span>contact@homeverse.in</span>
+              </a>
+            </li>
+
+          </ul>
+
+          <ul class="social-list">
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-facebook"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-twitter"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="social-link">
+                <ion-icon name="logo-youtube"></ion-icon>
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-link-box">
+
+          <ul class="footer-list">
+
+            <li>
+              <p class="footer-list-title">Company</p>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">About</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Blog</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">All Products</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Locations Map</a>
+            </li>
+
+            <li>
+              <a href="faq.html" class="footer-link">FAQ</a>
+            </li>
+
+            <li>
+              <a href="agent.html" class="footer-link">Our Agents</a>
+            </li>
+
+            <li>
+              <a href="#contact" class="footer-link">Contact us</a>
+            </li>
+
+          </ul>
+
+          <ul class="footer-list">
+
+            <li>
+              <p class="footer-list-title">Services</p>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Order tracking</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Wish List</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Login</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">My account</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Terms & Conditions</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Promotional Offers</a>
+            </li>
+
+          </ul>
+
+          <ul class="footer-list">
+
+            <li>
+              <p class="footer-list-title">Customer Care</p>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Login</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">My account</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Wish List</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Order tracking</a>
+            </li>
+
+            <li>
+              <a href="faq.html" class="footer-link">FAQ</a>
+            </li>
+
+            <li>
+              <a href="agent.html" class="footer-link">Our Agents</a>
+            </li>
+
+            <li>
+              <a href="#contact" class="footer-link">Contact us</a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          &copy; 2026 <a href="#">codewithsadee</a>. All Rights Reserved
+        </p>
+
+      </div>
+    </div>
+
+  </footer>
+
+
+
+
+
+  <!-- 
+    - #INTERACTIVE MODALS, DRAWERS & COMPARISON BAR
+  -->
+
+  <div class="hv-modal-backdrop" data-modal-backdrop hidden></div>
+
+  <!-- Search Modal -->
+  <section class="hv-modal hv-modal--wide" data-modal="search" role="dialog" aria-modal="true"
+    aria-labelledby="searchModalTitle" hidden>
+    <div class="hv-modal-header">
+      <div>
+        <p class="hv-modal-eyebrow">Property Finder</p>
+        <h2 class="h3 hv-modal-title" id="searchModalTitle">Search Properties</h2>
+      </div>
+      <button class="hv-icon-btn" type="button" data-close-modal aria-label="Close Search">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="hv-modal-body">
+      <form class="hv-search-form" data-search-form novalidate>
+        <div class="hv-form-grid">
+          <label class="hv-field hv-field--span2">
+            <span>Keyword</span>
+            <input type="search" name="keyword" placeholder="e.g. 3 BHK Flat, Villa, Plot, Lake View, Bengaluru..."
+              data-search-input>
+          </label>
+
+          <label class="hv-field">
+            <span>Locality / City</span>
+            <select name="neighborhood" data-search-neighborhood>
+              <option value="">All Localities</option>
+            </select>
+          </label>
+
+          <label class="hv-field">
+            <span>Listing Type</span>
+            <select name="status" data-search-status>
+              <option value="">For Rent &amp; For Sale</option>
+              <option value="For Rent">For Rent</option>
+              <option value="For Sale">For Sale</option>
+            </select>
+          </label>
+
+          <label class="hv-field">
+            <span>Min Price (₹)</span>
+            <input type="number" name="minPrice" min="0" step="50000" placeholder="Any" data-search-min-price>
+          </label>
+
+          <label class="hv-field">
+            <span>Max Price (₹)</span>
+            <input type="number" name="maxPrice" min="0" step="100000" placeholder="Any" data-search-max-price>
+          </label>
+
+          <label class="hv-field">
+            <span>BHK / Configuration</span>
+            <select name="bedrooms" data-search-bedrooms>
+              <option value="0">Any Config</option>
+              <option value="1">1 BHK</option>
+              <option value="2">2+ BHK</option>
+              <option value="3">3+ BHK</option>
+              <option value="4">4+ BHK</option>
+            </select>
+          </label>
+
+          <label class="hv-field">
+            <span>Bathrooms</span>
+            <select name="bathrooms" data-search-bathrooms>
+              <option value="0">Any</option>
+              <option value="2">2+ Baths</option>
+              <option value="3">3+ Baths</option>
+              <option value="4">4+ Baths</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="hv-search-toolbar">
+          <p class="hv-results-count" data-search-count>4 properties found</p>
+          <button class="hv-text-btn" type="button" data-search-reset>Reset Filters</button>
+        </div>
+      </form>
+
+      <div class="hv-search-results" data-search-results></div>
+    </div>
+  </section>
+
+  <!-- Saved Properties Drawer -->
+  <aside class="hv-drawer" data-modal="saved" role="dialog" aria-modal="true" aria-labelledby="savedDrawerTitle" hidden>
+    <div class="hv-modal-header">
+      <div>
+        <p class="hv-modal-eyebrow">Shortlist</p>
+        <h2 class="h3 hv-modal-title" id="savedDrawerTitle">Saved Properties (<span data-saved-drawer-count>0</span>)
+        </h2>
+      </div>
+      <button class="hv-icon-btn" type="button" data-close-modal aria-label="Close Saved Properties">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="hv-modal-body" data-saved-list></div>
+
+    <div class="hv-drawer-footer" data-saved-footer hidden>
+      <button class="hv-text-btn" type="button" data-clear-saved>Clear Saved</button>
+      <button class="btn" type="button" data-compare-saved>Compare Saved</button>
+    </div>
+  </aside>
+
+  <!-- Quick-View & Gallery Modal -->
+  <section class="hv-modal hv-modal--xl" data-modal="quick-view" role="dialog" aria-modal="true"
+    aria-labelledby="quickViewTitle" hidden>
+    <div class="hv-modal-header">
+      <div>
+        <p class="hv-modal-eyebrow" data-qv-status>For Rent</p>
+        <h2 class="h3 hv-modal-title" id="quickViewTitle" data-qv-title>Property Title</h2>
+      </div>
+      <div class="hv-modal-header-actions">
+        <button class="hv-pill-btn" type="button" data-qv-save aria-label="Save property">
+          <ion-icon name="heart-outline"></ion-icon>
+          <span>Save</span>
+        </button>
+        <button class="hv-pill-btn" type="button" data-qv-compare aria-label="Compare property">
+          <ion-icon name="add-circle-outline"></ion-icon>
+          <span>Compare</span>
+        </button>
+        <button class="hv-icon-btn" type="button" data-close-modal aria-label="Close Quick View">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="hv-modal-body hv-qv-layout">
+      <div class="hv-qv-main">
+        <div class="hv-tabs" role="tablist">
+          <button class="hv-tab active" type="button" role="tab" data-qv-tab="gallery" aria-selected="true">
+            <ion-icon name="images-outline"></ion-icon>
+            <span>Photos</span>
+          </button>
+          <button class="hv-tab" type="button" role="tab" data-qv-tab="tour" aria-selected="false">
+            <ion-icon name="videocam-outline"></ion-icon>
+            <span>Virtual Tour</span>
+          </button>
+          <button class="hv-tab" type="button" role="tab" data-qv-tab="floorplan" aria-selected="false">
+            <ion-icon name="map-outline"></ion-icon>
+            <span>Floor Plan &amp; Details</span>
+          </button>
+        </div>
+
+        <!-- Tab: Gallery -->
+        <div class="hv-tab-panel active" data-qv-panel="gallery">
+          <div class="hv-slider">
+            <img src="./assets/images/property-1.jpg" alt="" class="hv-slider-img" data-qv-slide-img>
+            <button class="hv-slider-nav prev" type="button" data-qv-prev aria-label="Previous Photo">
+              <ion-icon name="chevron-back-outline"></ion-icon>
+            </button>
+            <button class="hv-slider-nav next" type="button" data-qv-next aria-label="Next Photo">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </button>
+            <span class="hv-slider-counter" data-qv-counter>1 / 4</span>
+          </div>
+          <div class="hv-slider-thumbs" data-qv-thumbs></div>
+        </div>
+
+        <!-- Tab: Virtual Tour -->
+        <div class="hv-tab-panel" data-qv-panel="tour" hidden>
+          <div class="hv-tour-stage">
+            <img src="./assets/images/property-1.jpg" alt="Virtual tour view" class="hv-tour-img" data-qv-tour-img>
+            <div class="hv-tour-overlay">
+              <span class="hv-tour-badge">
+                <ion-icon name="videocam"></ion-icon>
+                Interactive Walkthrough
+              </span>
+              <p class="hv-tour-caption" data-qv-tour-caption>Living Area — Natural light &amp; open layout</p>
+            </div>
+          </div>
+          <div class="hv-tour-stops" data-qv-tour-stops></div>
+        </div>
+
+        <!-- Tab: Floor Plan & Details -->
+        <div class="hv-tab-panel" data-qv-panel="floorplan" hidden>
+          <div class="hv-floorplan-box">
+            <div class="hv-floorplan-blueprint" data-qv-blueprint></div>
+            <p class="hv-floorplan-summary" data-qv-floorplan-text></p>
+          </div>
+        </div>
+
+        <div class="hv-qv-meta">
+          <div class="hv-qv-price-row">
+            <div class="card-price" data-qv-price></div>
+            <span class="hv-qv-location">
+              <ion-icon name="location-outline"></ion-icon>
+              <span data-qv-location></span>
+            </span>
+          </div>
+
+          <p class="hv-qv-desc" data-qv-desc></p>
+
+          <ul class="hv-qv-specs" data-qv-specs></ul>
+
+          <div class="hv-qv-amenities">
+            <p class="hv-sublabel">Included Amenities</p>
+            <div class="hv-tag-list" data-qv-amenities></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Contact Sidebar -->
+      <aside class="hv-qv-sidebar">
+        <div class="hv-agent-card">
+          <img src="./assets/images/author.jpg" alt="Priya Nair" class="hv-agent-avatar" data-qv-agent-avatar>
+          <div>
+            <p class="hv-agent-name" data-qv-agent-name>Priya Nair</p>
+            <p class="hv-agent-role" data-qv-agent-role>Senior Property Consultant</p>
+          </div>
+        </div>
+
+        <form class="hv-stack-form" data-qv-contact-form novalidate>
+          <p class="hv-sublabel">Schedule a Viewing or Ask Agent</p>
+          <label class="hv-field">
+            <span>Full Name *</span>
+            <input type="text" name="name" required placeholder="Your full name">
+          </label>
+          <label class="hv-field">
+            <span>Email *</span>
+            <input type="email" name="email" required placeholder="you@example.com">
+          </label>
+          <label class="hv-field">
+            <span>Phone *</span>
+            <input type="tel" name="phone" required placeholder="+91 98450 12345">
+          </label>
+          <label class="hv-field">
+            <span>Preferred Date</span>
+            <input type="date" name="date">
+          </label>
+          <label class="hv-field">
+            <span>Message *</span>
+            <textarea name="message" rows="3" required data-qv-message></textarea>
+          </label>
+          <p class="hv-form-error" data-form-error hidden></p>
+          <button class="btn hv-btn-full" type="submit">Send Message to Agent</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Property Comparison Modal -->
+  <section class="hv-modal hv-modal--xl" data-modal="compare" role="dialog" aria-modal="true"
+    aria-labelledby="compareModalTitle" hidden>
+    <div class="hv-modal-header">
+      <div>
+        <p class="hv-modal-eyebrow">Side-by-Side</p>
+        <h2 class="h3 hv-modal-title" id="compareModalTitle">Compare Properties</h2>
+      </div>
+      <div class="hv-modal-header-actions">
+        <button class="hv-text-btn" type="button" data-clear-compare>Clear All</button>
+        <button class="hv-icon-btn" type="button" data-close-modal aria-label="Close Comparison">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="hv-modal-body" data-compare-table-wrap></div>
+  </section>
+
+  <!-- Add Listing Modal -->
+  <section class="hv-modal" data-modal="add-listing" role="dialog" aria-modal="true" aria-labelledby="addListingTitle"
+    hidden>
+    <div class="hv-modal-header">
+      <div>
+        <p class="hv-modal-eyebrow">Submit Property</p>
+        <h2 class="h3 hv-modal-title" id="addListingTitle">Add New Listing</h2>
+      </div>
+      <button class="hv-icon-btn" type="button" data-close-modal aria-label="Close Add Listing">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="hv-modal-body">
+      <form class="hv-stack-form" data-add-listing-form novalidate>
+        <div class="hv-form-grid">
+          <label class="hv-field hv-field--span2">
+            <span>Property Title *</span>
+            <input type="text" name="title" required placeholder="e.g. Sunlit Penthouse with Terrace">
+          </label>
+
+          <label class="hv-field">
+            <span>Listing Type *</span>
+            <select name="status" required>
+              <option value="For Rent">For Rent</option>
+              <option value="For Sale">For Sale</option>
+            </select>
+          </label>
+
+          <label class="hv-field">
+            <span>Property Category *</span>
+            <select name="type" required>
+              <option value="Apartment">Flat / Apartment</option>
+              <option value="Villa">Villa / Independent House</option>
+              <option value="Plot / Land">Plot / Land Parcel</option>
+              <option value="Commercial">Commercial Workspace</option>
+            </select>
+          </label>
+
+          <label class="hv-field">
+            <span>Price (₹) *</span>
+            <input type="number" name="price" min="5000" required placeholder="e.g. 18500000">
+          </label>
+
+          <label class="hv-field">
+            <span>City &amp; Locality *</span>
+            <input type="text" name="location" required placeholder="e.g. Whitefield, Bengaluru">
+          </label>
+
+          <label class="hv-field">
+            <span>Bedrooms / BHK *</span>
+            <input type="number" name="bedrooms" min="0" max="20" value="3" required>
+          </label>
+
+          <label class="hv-field">
+            <span>Bathrooms *</span>
+            <input type="number" name="bathrooms" min="1" max="20" value="2" required>
+          </label>
+
+          <label class="hv-field">
+            <span>Square Ft *</span>
+            <input type="number" name="sqft" min="200" value="1800" required>
+          </label>
+
+          <label class="hv-field">
+            <span>Cover Photo</span>
+            <select name="image">
+              <option value="./assets/images/property-1.jpg">Modern Living Room</option>
+              <option value="./assets/images/property-2.jpg">City Apartment Exterior</option>
+              <option value="./assets/images/property-3.jpg">Bright Kitchen &amp; Lounge</option>
+              <option value="./assets/images/property-4.png">Luxury Villa Exterior</option>
+            </select>
+          </label>
+
+          <label class="hv-field hv-field--span2">
+            <span>Description *</span>
+            <textarea name="description" rows="3" required
+              placeholder="Highlight renovations, views, neighborhood perks..."></textarea>
+          </label>
+
+          <div class="hv-field hv-field--span2">
+            <span>Amenities</span>
+            <div class="hv-checkbox-group">
+              <label><input type="checkbox" name="amenities" value="Parking Space" checked> Parking Space</label>
+              <label><input type="checkbox" name="amenities" value="Smart Home" checked> Smart Home</label>
+              <label><input type="checkbox" name="amenities" value="Swimming Pool"> Swimming Pool</label>
+              <label><input type="checkbox" name="amenities" value="Private Security"> Private Security</label>
+              <label><input type="checkbox" name="amenities" value="Library Area"> Library Area</label>
+              <label><input type="checkbox" name="amenities" value="Kid's Playland"> Kid's Playland</label>
+            </div>
+          </div>
+        </div>
+
+        <p class="hv-form-error" data-form-error hidden></p>
+        <button class="btn hv-btn-full" type="submit">Publish Listing</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- General Enquiry Modal -->
+  <section class="hv-modal" data-modal="enquiry" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle" hidden>
+    <div class="hv-modal-header">
+      <div>
+        <p class="hv-modal-eyebrow">Talk With An Advisor</p>
+        <h2 class="h3 hv-modal-title" id="enquiryTitle">Make An Enquiry</h2>
+      </div>
+      <button class="hv-icon-btn" type="button" data-close-modal aria-label="Close Enquiry">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="hv-modal-body">
+      <form class="hv-stack-form" data-enquiry-form novalidate>
+        <div class="hv-form-grid">
+          <label class="hv-field">
+            <span>Full Name *</span>
+            <input type="text" name="name" required placeholder="Jane Doe">
+          </label>
+          <label class="hv-field">
+            <span>Email Address *</span>
+            <input type="email" name="email" required placeholder="jane@example.com">
+          </label>
+          <label class="hv-field">
+            <span>Phone Number *</span>
+            <input type="tel" name="phone" required placeholder="+91 98450 12345">
+          </label>
+          <label class="hv-field">
+            <span>Looking To *</span>
+            <select name="interest" required>
+              <option value="Buy a Home">Buy a Home</option>
+              <option value="Rent a Home">Rent a Home</option>
+              <option value="Sell a Home">Sell a Home</option>
+              <option value="General Advice">General Advice</option>
+            </select>
+          </label>
+          <label class="hv-field hv-field--span2">
+            <span>Message *</span>
+            <textarea name="message" rows="4" required
+              placeholder="Tell us your preferred neighborhoods, budget, and timeline..."></textarea>
+          </label>
+        </div>
+        <p class="hv-form-error" data-form-error hidden></p>
+        <button class="btn hv-btn-full" type="submit">Submit Enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Profile / Activity Modal -->
+  <section class="hv-modal" data-modal="profile" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
+    <div class="hv-modal-header">
+      <div>
+        <p class="hv-modal-eyebrow">My Homeverse</p>
+        <h2 class="h3 hv-modal-title" id="profileTitle">Your Activity</h2>
+      </div>
+      <button class="hv-icon-btn" type="button" data-close-modal aria-label="Close Profile">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="hv-modal-body" data-profile-summary></div>
+  </section>
+
+  <!-- Floating Property Comparison Bar -->
+  <div class="hv-compare-bar" data-compare-bar hidden>
+    <div class="container hv-compare-bar-inner">
+      <div class="hv-compare-pills" data-compare-pills></div>
+      <div class="hv-compare-actions">
+        <button class="hv-text-btn" type="button" data-clear-compare>Clear</button>
+        <button class="btn" type="button" data-open-compare>
+          Compare (<span data-compare-count>0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="hv-toast-container" data-toast-container aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top-btn" type="button" data-back-to-top aria-label="Back to top" hidden>
+    <ion-icon name="chevron-up-outline"></ion-icon>
+  </button>
+
+  <!-- Three.js 3D Engine for 360 House View -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./assets/js/hero-360.js"></script>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- 
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
